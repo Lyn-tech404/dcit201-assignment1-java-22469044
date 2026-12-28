@@ -90,7 +90,20 @@ Kwame Boateng worked 175.0 hours.
 Efua Owusu made GHS 15000.00 in sales.
 Kofi Asante is on a fixed amount.
 
-  4. Output of q4: 
+  4. Output of q4: --- Sending All Notifications ---
+[SMS] Sent to 0241234567: "DCIT 201 class tomorrow at 8:0..." (Cost: GHS 0.05)
+[SMS] Sent to 0559876543: "Attention all Level 200 Comput..." (Cost: GHS 0.10)
+[Email] Sent to ama.mensah@st.ug.edu.gh: "Your mid-semester grades have ..." (Cost: GHS 0.00)
+[Push] Sent to tok_98a76b54c321: "New lecture slides uploaded to..." (Cost: GHS 0.00)
+[Email] FAILED: Invalid recipient (kwame@ugeduh)
+
+Total Cost of Valid Notifications: GHS 0.15
+
+--- Scheduling Valid Schedulable Notifications ---
+[SMS] Scheduled for 0241234567 at 2026-12-30 09:00 AM
+[SMS] Scheduled for 0559876543 at 2026-12-30 09:00 AM
+[Email] Scheduled for ama.mensah@st.ug.edu.gh at 2026-12-30 09:00 AM
+PS C:\Users\obeng\OneDrive\Desktop\DCIT-201-ASSIGNMENT 1-Java\dcit201-assignment1-java-22469044\q4-Abstraction (Student
 
   Compiler error after trying new Notification(...) in main, paste the compiler error: NotificationTest.java:4: error: Notification is abstract; cannot be instantiated
         Notification n = new Notification("0241234567", "Hello");
