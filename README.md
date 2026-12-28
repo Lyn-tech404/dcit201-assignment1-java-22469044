@@ -68,7 +68,23 @@ Fare for 20 km: GHS 105.00
   overridden method is final
 1 error
 
-   3. output of q3:
+   3. output of q3: --- Staff List ---
+STF-001 - Ama Mensah (Salaried): GHS 4500.00
+STF-002 - Kwame Boateng (Hourly): GHS 4562.50
+STF-003 - Efua Owusu (Commission): GHS 3500.00
+STF-004 - Kofi Asante (Intern): GHS 1200.00
+
+Total Payroll: GHS 13762.50
+
+--- Bonus Calculations (for Ama Mensah) ---
+Default Bonus (10%): GHS 450.00
+Custom Bonus (15%): GHS 675.00
+
+--- Employee Descriptions ---
+Ama Mensah is on a fixed amount.
+Kwame Boateng worked 175.0 hours.
+Efua Owusu made GHS 15000.00 in sales.
+Kofi Asante is on a fixed amount.
 
 
 e. 1. Answer to q1:• No setBalance(): A wallet's balance must only change through controlled methods (deposit(), withdraw(), and transfer()). Providing setBalance() would allow external code to overwrite the balance arbitrarily without verifying the PIN, checking the daily limit, preventing negative values, or updating transactionCount and withdrawnToday.
