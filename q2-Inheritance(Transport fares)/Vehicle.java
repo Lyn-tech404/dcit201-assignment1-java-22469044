@@ -13,5 +13,17 @@ public class Vehicle {
     public final String getRegistrationNumber() {
         return this.registrationNumber;
     }
+public int getCapacity() {
+        return this.capacity;
+    }
+
+    public double calculateFare(double km) {
+        return this.baseFare + RATE_PER_KM * km;
+    }
+
+    public String getDetails() {
+        return "Reg: " + this.registrationNumber + " | Capacity: " + this.capacity;
+    }
+}
 
     
