@@ -7,6 +7,10 @@ cd q1-encapsulation
 javac *.java
 java WalletTest
 
+    2. How q2 was run: cd q2-inheritance
+javac *.java
+java VehicleTest
+
 d. 1. output of q1:--- Initial Wallets ---
 Ama Mensah (024****567): GHS 1000.00
 Kwame Boateng (055****543): GHS 500.00
@@ -39,9 +43,40 @@ Ama Mensah (024****567): GHS 5950.00
 Kwame Boateng (055****543): GHS 800.00
 PS C:\Users\obeng\OneDrive\Desktop\DCIT-201-ASSIGNMENT 1-Java\dcit201-assignment1-java-22469044\q1-encapsulation> 
 
+2. output of q2: Reg: GR-1234-24 | Capacity: 15 | Route: Tema - Circle
+Fare for 20 km: GHS 21.00
+
+Reg: GW-5678-23 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 48.00
+
+Reg: GT-9012-22 | Capacity: 45 | Company: STC
+Fare for 20 km: GHS 55.00
+
+Reg: GE-3456-25 | Capacity: 32 | Company: VIP Jeoun | Wi-Fi: Yes
+Fare for 20 km: GHS 105.00
+
+
+    Compiler error after trying to override getRegistrationNumber() in Taxi:
+    Taxi.java:29: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() {
+                  ^
+  overridden method is final
+1 error
+
+
 e. 1. Answer to q1:• No setBalance(): A wallet's balance must only change through controlled methods (deposit(), withdraw(), and transfer()). Providing setBalance() would allow external code to overwrite the balance arbitrarily without verifying the PIN, checking the daily limit, preventing negative values, or updating transactionCount and withdrawnToday.
 • No getPin(): The PIN is private security data used internally to authorize transactions and PIN changes. Exposing getPin() would leak sensitive user credentials to outside classes.
 • If balance were public: Any outside code could directly assign invalid values (such as wallet.balance = -200 or wallet.balance = 50000), completely bypassing PIN authentication, daily withdrawal limits, and transaction tracking, leaving the wallet in an inconsistent state.
+
+    2. Answer to q2:
+        class hierarchy 
+        Vehicle
++-- Trotro
++-- Taxi
++-- IntercityBus
+    +-- VipBus
+• Why the error occurs: In Vehicle.java, getRegistrationNumber() is declared with the final keyword (public final String getRegistrationNumber()). In Java, marking a method final locks its implementation so that no subclass (Taxi, Trotro, IntercityBus, or VipBus) can override or change its behavior.
+• Design purpose: A vehicle's registration number is a permanent, unique identifier that must always be returned consistently across all vehicle types without alteration by subclasses
 
 f. I used AI to help me understand some code syntaxes that were new to me and why I was getting some errors.
 
