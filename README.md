@@ -15,6 +15,10 @@ java VehicleTest
 javac *.java
 java PayrollTest
 
+4. How q4 was run : cd q4-abstraction
+javac *.java
+java NotificationTest
+
 
 d. 1. output of q1:--- Initial Wallets ---
 Ama Mensah (024****567): GHS 1000.00
@@ -86,6 +90,14 @@ Kwame Boateng worked 175.0 hours.
 Efua Owusu made GHS 15000.00 in sales.
 Kofi Asante is on a fixed amount.
 
+  4. Output of q4: 
+
+  Compiler error after trying new Notification(...) in main, paste the compiler error: NotificationTest.java:4: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("0241234567", "Hello");
+                         ^
+1 error
+
+
 
 e. 1. Answer to q1:• No setBalance(): A wallet's balance must only change through controlled methods (deposit(), withdraw(), and transfer()). Providing setBalance() would allow external code to overwrite the balance arbitrarily without verifying the PIN, checking the daily limit, preventing negative values, or updating transactionCount and withdrawnToday.
 • No getPin(): The PIN is private security data used internally to authorize transactions and PIN changes. Exposing getPin() would leak sensitive user credentials to outside classes.
@@ -104,8 +116,12 @@ e. 1. Answer to q1:• No setBalance(): A wallet's balance must only change thro
     3. Answer to q3:• Compile-time polymorphism (static binding): Shown by the two overloaded calculateBonus methods in Payroll (calculateBonus(Employee e) and calculateBonus(Employee e, double percent)). Both methods share the exact same name, and the Java compiler decides which version to call at compile time based on the number and types of arguments passed.
 • Run-time polymorphism (dynamic dispatch): Shown by the overridden calculatePay() and getRole() methods across Employee, HourlyEmployee, CommissionEmployee, and Intern, as well as toString() calling getRole() and calculatePay() when looping over Employee[] in Payroll.totalPayroll() and PayrollTest.
 • Why each employee prints the correct role even though the array type is Employee[]: An Employee[] array stores references typed as Employee, but each slot holds a concrete subclass object (HourlyEmployee, CommissionEmployee, Intern, or Employee) in memory. When System.out.println(e) invokes Employee.toString(), Java uses dynamic method dispatch at runtime to look up the actual object's class in memory and execute that specific subclass's overridden getRole() and calculatePay() methods rather than the parent Employee versions.
-Once you save and run PayrollTest.java, would you like help assembling the complete README.md across Questions 1, 2, and 3 before committing and pushing to GitHub?
-Try without personalization
+
+   4. Answer to q4: • Why new Notification(...) fails: Notification is declared abstract because it is an incomplete blueprint—it defines shared fields (recipient, message) and the send() template method, but leaves getChannel(), isValidRecipient(), and getCost() without implementations. Java forbids creating direct instances (new Notification(...)) of an abstract class because it would not know how to run those unimplemented abstract methods.
+• Why Notification is an abstract class while Schedulable is an interface:
+	• Notification represents an "is-a" relationship where all notification types share common state (private final recipient and message fields), a constructor, getters, and concrete shared logic (public final String send()).
+	• Schedulable represents a "can-do" capability (schedule(String dateTime)) with no shared state or fields that applies only to some notification types (SmsNotification and EmailNotification), while allowing PushNotification to opt out cleanly.
+
 
 
 f. I used AI to help me understand some code syntaxes that were new to me and why I was getting some errors.
